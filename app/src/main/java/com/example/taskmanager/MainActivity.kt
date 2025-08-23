@@ -5,11 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.paddingFromBaseline
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,63 +30,43 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
                 Surface(
-                    modifier = Modifier,
+                    modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-
+                    TaskCompletedScreen()
                 }
         }
     }
 }
 
 @Composable
-fun GreetingText(firstText: String, secondText: String) {
+fun TaskCompletedScreen() {
     Column(
         modifier = Modifier
-            .paddingFromBaseline(600.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .fillMaxHeight(),
+        verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        val image = painterResource(R.drawable.ic_task_completed)
+        Image(painter = image, contentDescription = null)
         Text(
-            text = firstText,
+            text = "All tasks completed",
             fontWeight = FontWeight.Bold,
             modifier = Modifier
-                .paddingFromBaseline(24.dp, 8.dp)
+                .padding(top = 24.dp, bottom = 8.dp)
         )
         Text(
-            text = secondText,
-            fontSize = 24.sp
+            text = "Nice work!",
+            fontSize = 16.sp
         )
     }
-}
-
-@Composable
-fun IconImage(firstText: String, secondText: String) {
-    val image = painterResource(R.drawable.ic_task_completed)
-    Box(
-        modifier = Modifier
-            .fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Image(
-            painter = image,
-            contentDescription = null,
-            alignment = Alignment.Center,
-        )
-    }
-    GreetingText(
-        firstText = firstText,
-        secondText = secondText
-    )
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     TaskManagerTheme {
-        IconImage(
-            firstText = "All tasks completed",
-            secondText = "Nice work!"
-        )
+        TaskCompletedScreen()
     }
 }
